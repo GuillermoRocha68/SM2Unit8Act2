@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#a7f3d0',
+                            DEFAULT: '#34d399',
+                            dark: '#059669',
+                        },
+                        accent: {
+                            DEFAULT: '#fbbf24',
+                            dark: '#d97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f0fdf4;
+            background-image: radial-gradient(#bbf7d0 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        select, input[type="text"] {
+            appearance: none;
+            text-align: center;
+        }
+        select {
+            cursor: pointer;
+        }
+        .correct-ans {
+            background-color: #a7f3d0 !important;
+            border-color: #059669 !important;
+            color: #065f46;
+        }
+        .incorrect-ans {
+            background-color: #fecaca !important;
+            border-color: #dc2626 !important;
+            color: #991b1b;
+        }
+        .emoji-header {
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body class="text-gray-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-3 bg-gray-200 z-50">
+        <div id="progress-bar" class="h-full bg-accent transition-all duration-500 ease-out" style="width: 11.11%;"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-5xl mx-auto p-4 sm:p-6 lg:p-8 mt-6 w-full flex-grow">
+        
+        <!-- Header -->
+        <div class="bg-white rounded-3xl shadow-xl p-6 mb-8 border-4 border-brand text-center relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-20">
+                <i class="fas fa-pencil-alt text-6xl text-brand"></i>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-extrabold text-brand-dark mb-2 z-10 relative">Mr. Rocha’s English Class</h1>
+            <h2 class="text-xl md:text-2xl font-bold text-accent-dark z-10 relative">Super Minds 2 - Unit 8 Activities</h2>
+        </div>
+
+        <!-- PAGE 1: Intro / Details -->
+        <div id="page-1" class="page-section active bg-white rounded-3xl shadow-lg p-6 md:p-10 border-2 border-gray-100">
+            <div class="max-w-md mx-auto text-center">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=student&backgroundColor=b6e3f4" alt="Student Avatar" class="w-32 h-32 mx-auto rounded-full mb-6 border-4 border-brand shadow-md">
+                <h3 class="text-2xl font-bold mb-6 text-gray-700">Welcome! Let's get started.</h3>
+                
+                <div class="mb-6 text-left">
+                    <label class="block text-gray-700 text-lg font-bold mb-2" for="student-name">
+                        <i class="fas fa-user mr-2 text-brand"></i> Your Name:
+                    </label>
+                    <input type="text" id="student-name" placeholder="Type your name here..." class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-brand focus:ring focus:ring-brand-light transition duration-200 text-lg" required>
+                </div>
+                
+                <div class="mb-8 text-left">
+                    <label class="block text-gray-700 text-lg font-bold mb-2" for="class-date">
+                        <i class="fas fa-calendar-alt mr-2 text-brand"></i> Today's Date:
+                    </label>
+                    <input type="date" id="class-date" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-brand focus:ring focus:ring-brand-light transition duration-200 text-lg" required>
+                </div>
+
+                <button onclick="goToPage(2)" class="w-full bg-brand hover:bg-brand-dark text-white font-bold py-4 px-6 rounded-xl shadow-lg transform transition hover:scale-105 text-xl">
+                    Start Activity <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- PAGE 2: Activity 1 -->
+        <div id="page-2" class="page-section bg-white rounded-3xl shadow-lg p-4 md:p-8 border-2 border-gray-100">
+            <div class="flex items-center justify-between mb-6 border-b-2 border-brand-light pb-4">
+                <h3 class="text-2xl font-bold text-gray-800">
+                    <span class="bg-brand text-white rounded-full w-10 h-10 inline-flex items-center justify-center mr-2">1</span>
+                    Listen and put a check <span class="text-green-500 mx-1">✔️</span> or an X <span class="text-red-500 mx-1">❌</span> in the boxes.
+                </h3>
+            </div>
+
+            <!-- Audio Player for Activity 1 -->
+            <audio src="audio1.mp3" controls class="w-full mb-6 rounded-xl shadow-inner"></audio>
+
+            <!-- The Grid -->
+            <div class="overflow-x-auto rounded-xl border-2 border-brand mb-6 shadow-sm">
+                <table class="w-full text-center border-collapse min-w-[800px]">
+                    <thead>
+                        <!-- Sport Names Row -->
+                        <tr class="bg-brand text-white font-bold text-lg">
+                            <th class="p-3 border border-brand-dark w-32"></th>
+                            <th colspan="2" class="p-3 border border-brand-dark">ping-pong</th>
+                            <th colspan="2" class="p-3 border border-brand-dark">badminton</th>
+                            <th colspan="2" class="p-3 border border-brand-dark">field hockey</th>
+                            <th colspan="2" class="p-3 border border-brand-dark">skiing</th>
+                            <th colspan="2" class="p-3 border border-brand-dark">track and field</th>
+                        </tr>
+                        <!-- Faces Row -->
+                        <tr class="bg-brand-light border border-brand-dark">
+                            <th class="p-2 border border-brand-dark bg-white"></th>
+                            <th class="p-2 border border-brand-dark emoji-header">😃</th>
+                            <th class="p-2 border border-brand-dark emoji-header">😞</th>
+                            <th class="p-2 border border-brand-dark emoji-header">😃</th>
+                            <th class="p-2 border border-brand-dark emoji-header">😞</th>
+                            <th class="p-2 border border-brand-dark emoji-header">😃</th>
+                            <th class="p-2 border border-brand-dark emoji-header">😞</th>
+                            <th class="p-2 border border-brand-dark emoji-header">😃</th>
+                            <th class="p-2 border border-brand-dark emoji-header">😞</th>
+                            <th class="p-2 border border-brand-dark emoji-header">😃</th>
+                            <th class="p-2 border border-brand-dark emoji-header">😞</th>
+                        </tr>
+                    </thead>
+                    <tbody id="act1-grid">
+                        <!-- Sue Row -->
+                        <tr>
+                            <td class="p-0 border border-gray-300 bg-brand-light w-32 h-32 relative">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sue&hair=long" alt="Sue" class="w-full h-24 object-cover">
+                                <div class="absolute bottom-0 w-full bg-brand text-white font-bold">Sue</div>
+                            </td>
+                            <!-- Sue's Inputs (10) -->
+                            <!-- Ping-pong -->
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct="✔️"><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct=""><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <!-- Badminton -->
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct=""><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct="❌"><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <!-- Field Hockey -->
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct="✔️"><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct=""><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <!-- Skiing -->
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct="✔️"><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct=""><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <!-- Track and field -->
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct=""><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct="❌"><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                        </tr>
+                        <!-- Henry Row -->
+                        <tr>
+                            <td class="p-0 border border-gray-300 bg-brand-light w-32 h-32 relative">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Henry&hair=short" alt="Henry" class="w-full h-24 object-cover">
+                                <div class="absolute bottom-0 w-full bg-brand text-white font-bold">Henry</div>
+                            </td>
+                            <!-- Henry's Inputs (10) -->
+                            <!-- Ping-pong -->
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct=""><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct="❌"><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <!-- Badminton -->
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct="✔️"><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct=""><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <!-- Field Hockey -->
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct=""><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct="❌"><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <!-- Skiing -->
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct=""><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct="❌"><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <!-- Track and field -->
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct="✔️"><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                            <td class="p-2 border border-gray-300"><select class="w-full h-12 text-xl font-bold bg-gray-50 border-2 rounded focus:ring-brand" data-correct=""><option value=""></option><option value="✔️">✔️</option><option value="❌">❌</option></select></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8">
+                <button onclick="goToPage(1)" class="w-full sm:w-auto px-6 py-3 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold rounded-xl transition shadow">
+                    <i class="fas fa-arrow-left mr-2"></i> Go Back
+                </button>
+                <button id="btn-check-1" onclick="checkActivity(1)" class="w-full sm:w-auto px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-xl transition shadow-lg transform hover:scale-105">
+                    <i class="fas fa-check-circle mr-2"></i> Check Answers
+                </button>
+                <button onclick="goToPage(3)" class="w-full sm:w-auto px-6 py-3 bg-brand hover:bg-brand-dark text-white font-bold rounded-xl transition shadow">
+                    Next Activity <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+            <!-- Feedback msg -->
+            <div id="feedback-1" class="mt-4 text-center font-bold text-xl hidden"></div>
+        </div>
+
+        <!-- PAGE 3: Activity 2 -->
+        <div id="page-3" class="page-section bg-white rounded-3xl shadow-lg p-4 md:p-8 border-2 border-gray-100">
+            <div class="flex items-center justify-between mb-6 border-b-2 border-brand-light pb-4">
+                <h3 class="text-2xl font-bold text-gray-800">
+                    <span class="bg-brand text-white rounded-full w-10 h-10 inline-flex items-center justify-center mr-2">2</span>
+                    Look and read. Write <em>yes</em> or <em>no</em>.
+                </h3>
+            </div>
+
+            <!-- Image for Activity 2 -->
+            <div class="mb-8 rounded-xl overflow-hidden shadow-md border-4 border-brand-light max-w-4xl mx-auto">
+                <img src="image1.jpg" alt="Children playing sports at the beach" class="w-full h-auto object-cover">
+            </div>
+
+            <div class="space-y-4" id="act2-questions">
+                <!-- Q1 -->
+                <div class="p-4 bg-yellow-50 rounded-xl border border-yellow-200 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-lg font-bold text-gray-800">1. The children are in a park.</p>
+                    <select class="w-full sm:w-48 p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-correct="no">
+                        <option value="">Select...</option>
+                        <option value="yes">yes</option>
+                        <option value="no">no</option>
+                    </select>
+                </div>
+                <!-- Q2 -->
+                <div class="p-4 bg-blue-50 rounded-xl border border-blue-200 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-lg font-bold text-gray-800">2. There are 13 children.</p>
+                    <select class="w-full sm:w-48 p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-correct="yes">
+                        <option value="">Select...</option>
+                        <option value="yes">yes</option>
+                        <option value="no">no</option>
+                    </select>
+                </div>
+                <!-- Q3 -->
+                <div class="p-4 bg-green-50 rounded-xl border border-green-200 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-lg font-bold text-gray-800">3. The girls are playing volleyball.</p>
+                    <select class="w-full sm:w-48 p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-correct="yes">
+                        <option value="">Select...</option>
+                        <option value="yes">yes</option>
+                        <option value="no">no</option>
+                    </select>
+                </div>
+                <!-- Q4 -->
+                <div class="p-4 bg-purple-50 rounded-xl border border-purple-200 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-lg font-bold text-gray-800">4. The girls on one team are wearing blue T-shirts.</p>
+                    <select class="w-full sm:w-48 p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-correct="yes">
+                        <option value="">Select...</option>
+                        <option value="yes">yes</option>
+                        <option value="no">no</option>
+                    </select>
+                </div>
+                <!-- Q5 -->
+                <div class="p-4 bg-pink-50 rounded-xl border border-pink-200 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-lg font-bold text-gray-800">5. Four children are swimming.</p>
+                    <select class="w-full sm:w-48 p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-correct="no">
+                        <option value="">Select...</option>
+                        <option value="yes">yes</option>
+                        <option value="no">no</option>
+                    </select>
+                </div>
+                <!-- Q6 -->
+                <div class="p-4 bg-orange-50 rounded-xl border border-orange-200 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-lg font-bold text-gray-800">6. Two boys are playing ping-pong.</p>
+                    <select class="w-full sm:w-48 p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-correct="yes">
+                        <option value="">Select...</option>
+                        <option value="yes">yes</option>
+                        <option value="no">no</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8">
+                <button onclick="goToPage(2)" class="w-full sm:w-auto px-6 py-3 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold rounded-xl transition shadow">
+                    <i class="fas fa-arrow-left mr-2"></i> Go Back
+                </button>
+                <button id="btn-check-2" onclick="checkActivity(2)" class="w-full sm:w-auto px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-xl transition shadow-lg transform hover:scale-105">
+                    <i class="fas fa-check-circle mr-2"></i> Check Answers
+                </button>
+                <button onclick="goToPage(4)" class="w-full sm:w-auto px-8 py-3 bg-brand hover:bg-brand-dark text-white font-bold rounded-xl transition shadow-lg transform hover:scale-105">
+                    Next Activity <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+             <!-- Feedback msg -->
+             <div id="feedback-2" class="mt-4 text-center font-bold text-xl hidden"></div>
+        </div>
+
+        <!-- PAGE 4: Activity 3 -->
+        <div id="page-4" class="page-section bg-white rounded-3xl shadow-lg p-4 md:p-8 border-2 border-gray-100">
+            <div class="flex items-center justify-between mb-6 border-b-2 border-brand-light pb-4">
+                <h3 class="text-2xl font-bold text-gray-800">
+                    <span class="bg-brand text-white rounded-full w-10 h-10 inline-flex items-center justify-center mr-2">3</span>
+                    Write the sport next to where we play it. Then listen and check.
+                </h3>
+            </div>
+
+            <!-- Audio Player for Activity 3 -->
+            <audio src="audio2.mp3" controls class="w-full mb-6 rounded-xl shadow-inner"></audio>
+
+            <!-- Image for Activity 3 -->
+            <div class="mb-8 rounded-xl overflow-hidden shadow-md border-4 border-brand-light max-w-4xl mx-auto">
+                <img src="image3.jpg" alt="Activity 3" class="w-full h-auto object-cover">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="act3-questions">
+                <!-- Court -->
+                <div class="p-4 bg-blue-50 rounded-xl border border-blue-200 shadow-sm flex flex-col gap-3">
+                    <h4 class="text-xl font-bold text-center text-blue-800 border-b-2 border-blue-200 pb-2">Court</h4>
+                    <select class="w-full p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-group="court">
+                        <option value="">Select a sport...</option>
+                        <option value="soccer">soccer</option><option value="badminton">badminton</option><option value="basketball">basketball</option><option value="ride a bike">ride a bike</option><option value="field hockey">field hockey</option><option value="tennis">tennis</option><option value="track and field">track and field</option><option value="running">running</option><option value="baseball">baseball</option>
+                    </select>
+                    <select class="w-full p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-group="court">
+                        <option value="">Select a sport...</option>
+                        <option value="soccer">soccer</option><option value="badminton">badminton</option><option value="basketball">basketball</option><option value="ride a bike">ride a bike</option><option value="field hockey">field hockey</option><option value="tennis">tennis</option><option value="track and field">track and field</option><option value="running">running</option><option value="baseball">baseball</option>
+                    </select>
+                    <select class="w-full p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-group="court">
+                        <option value="">Select a sport...</option>
+                        <option value="soccer">soccer</option><option value="badminton">badminton</option><option value="basketball">basketball</option><option value="ride a bike">ride a bike</option><option value="field hockey">field hockey</option><option value="tennis">tennis</option><option value="track and field">track and field</option><option value="running">running</option><option value="baseball">baseball</option>
+                    </select>
+                </div>
+                
+                <!-- Track -->
+                <div class="p-4 bg-red-50 rounded-xl border border-red-200 shadow-sm flex flex-col gap-3">
+                    <h4 class="text-xl font-bold text-center text-red-800 border-b-2 border-red-200 pb-2">Track</h4>
+                    <select class="w-full p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-group="track">
+                        <option value="">Select a sport...</option>
+                        <option value="soccer">soccer</option><option value="badminton">badminton</option><option value="basketball">basketball</option><option value="ride a bike">ride a bike</option><option value="field hockey">field hockey</option><option value="tennis">tennis</option><option value="track and field">track and field</option><option value="running">running</option><option value="baseball">baseball</option>
+                    </select>
+                    <select class="w-full p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-group="track">
+                        <option value="">Select a sport...</option>
+                        <option value="soccer">soccer</option><option value="badminton">badminton</option><option value="basketball">basketball</option><option value="ride a bike">ride a bike</option><option value="field hockey">field hockey</option><option value="tennis">tennis</option><option value="track and field">track and field</option><option value="running">running</option><option value="baseball">baseball</option>
+                    </select>
+                    <select class="w-full p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-group="track">
+                        <option value="">Select a sport...</option>
+                        <option value="soccer">soccer</option><option value="badminton">badminton</option><option value="basketball">basketball</option><option value="ride a bike">ride a bike</option><option value="field hockey">field hockey</option><option value="tennis">tennis</option><option value="track and field">track and field</option><option value="running">running</option><option value="baseball">baseball</option>
+                    </select>
+                </div>
+
+                <!-- Field -->
+                <div class="p-4 bg-green-50 rounded-xl border border-green-200 shadow-sm flex flex-col gap-3">
+                    <h4 class="text-xl font-bold text-center text-green-800 border-b-2 border-green-200 pb-2">Field</h4>
+                    <select class="w-full p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-group="field">
+                        <option value="">Select a sport...</option>
+                        <option value="soccer">soccer</option><option value="badminton">badminton</option><option value="basketball">basketball</option><option value="ride a bike">ride a bike</option><option value="field hockey">field hockey</option><option value="tennis">tennis</option><option value="track and field">track and field</option><option value="running">running</option><option value="baseball">baseball</option>
+                    </select>
+                    <select class="w-full p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-group="field">
+                        <option value="">Select a sport...</option>
+                        <option value="soccer">soccer</option><option value="badminton">badminton</option><option value="basketball">basketball</option><option value="ride a bike">ride a bike</option><option value="field hockey">field hockey</option><option value="tennis">tennis</option><option value="track and field">track and field</option><option value="running">running</option><option value="baseball">baseball</option>
+                    </select>
+                    <select class="w-full p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-group="field">
+                        <option value="">Select a sport...</option>
+                        <option value="soccer">soccer</option><option value="badminton">badminton</option><option value="basketball">basketball</option><option value="ride a bike">ride a bike</option><option value="field hockey">field hockey</option><option value="tennis">tennis</option><option value="track and field">track and field</option><option value="running">running</option><option value="baseball">baseball</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8">
+                <button onclick="goToPage(3)" class="w-full sm:w-auto px-6 py-3 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold rounded-xl transition shadow">
+                    <i class="fas fa-arrow-left mr-2"></i> Go Back
+                </button>
+                <button id="btn-check-3" onclick="checkActivity(3)" class="w-full sm:w-auto px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-xl transition shadow-lg transform hover:scale-105">
+                    <i class="fas fa-check-circle mr-2"></i> Check Answers
+                </button>
+                <button onclick="goToPage(5)" class="w-full sm:w-auto px-8 py-3 bg-brand hover:bg-brand-dark text-white font-bold rounded-xl transition shadow-lg transform hover:scale-105">
+                    Next Activity <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+             <!-- Feedback msg -->
+             <div id="feedback-3" class="mt-4 text-center font-bold text-xl hidden"></div>
+        </div>
+
+        <!-- PAGE 5: Activity 4 -->
+        <div id="page-5" class="page-section bg-white rounded-3xl shadow-lg p-4 md:p-8 border-2 border-gray-100">
+            <div class="flex items-center justify-between mb-6 border-b-2 border-brand-light pb-4">
+                <h3 class="text-2xl font-bold text-gray-800">
+                    <span class="bg-brand text-white rounded-full w-10 h-10 inline-flex items-center justify-center mr-2">4</span>
+                    Listen and act it out with your teacher. Then listen again and number the pictures (1-6).
+                </h3>
+            </div>
+
+            <!-- Audio Player for Activity 4 -->
+            <audio src="audio3.mp3" controls class="w-full mb-6 rounded-xl shadow-inner"></audio>
+
+            <!-- Image for Activity 4 -->
+            <div class="mb-6 rounded-xl overflow-hidden shadow-md border-4 border-brand-light max-w-4xl mx-auto">
+                <img src="image2.jpg" alt="Number the pictures" class="w-full h-auto object-cover">
+            </div>
+
+            <!-- Select Grid for numbering pictures -->
+            <div class="bg-gray-50 p-6 rounded-xl border-2 border-gray-200 shadow-inner">
+                <p class="text-center font-bold text-gray-600 mb-4">Select the correct sequence number (1 to 6) for each picture:</p>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6" id="act4-questions">
+                    
+                    <!-- Top Left -->
+                    <div class="flex flex-col items-center bg-white p-3 rounded-lg border border-gray-300 shadow-sm">
+                        <span class="text-sm text-gray-500 mb-2 font-semibold">Top Left (Climbing tree)</span>
+                        <select class="w-full text-center p-2 border-2 border-brand-light rounded-lg font-bold text-lg focus:ring focus:ring-brand-light" data-correct="4">
+                            <option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Top Middle -->
+                    <div class="flex flex-col items-center bg-white p-3 rounded-lg border border-gray-300 shadow-sm">
+                        <span class="text-sm text-gray-500 mb-2 font-semibold">Top Middle (Looking at tree)</span>
+                        <select class="w-full text-center p-2 border-2 border-brand-light rounded-lg font-bold text-lg focus:ring focus:ring-brand-light" data-correct="3">
+                            <option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                        </select>
+                    </div>
+
+                    <!-- Top Right -->
+                    <div class="flex flex-col items-center bg-white p-3 rounded-lg border border-gray-300 shadow-sm">
+                        <span class="text-sm text-gray-500 mb-2 font-semibold">Top Right (High-five at net)</span>
+                        <select class="w-full text-center p-2 border-2 border-brand-light rounded-lg font-bold text-lg focus:ring focus:ring-brand-light" data-correct="6">
+                            <option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                        </select>
+                    </div>
+
+                    <!-- Bottom Left -->
+                    <div class="flex flex-col items-center bg-white p-3 rounded-lg border border-gray-300 shadow-sm">
+                        <span class="text-sm text-gray-500 mb-2 font-semibold">Bottom Left (Walking w/ crab)</span>
+                        <select class="w-full text-center p-2 border-2 border-brand-light rounded-lg font-bold text-lg focus:ring focus:ring-brand-light" data-correct="1">
+                            <option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                        </select>
+                    </div>
+
+                    <!-- Bottom Middle -->
+                    <div class="flex flex-col items-center bg-white p-3 rounded-lg border border-gray-300 shadow-sm">
+                        <span class="text-sm text-gray-500 mb-2 font-semibold">Bottom Middle (Holding ball)</span>
+                        <select class="w-full text-center p-2 border-2 border-brand-light rounded-lg font-bold text-lg focus:ring focus:ring-brand-light" data-correct="2">
+                            <option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                        </select>
+                    </div>
+
+                    <!-- Bottom Right -->
+                    <div class="flex flex-col items-center bg-white p-3 rounded-lg border border-gray-300 shadow-sm">
+                        <span class="text-sm text-gray-500 mb-2 font-semibold">Bottom Right (Playing volley)</span>
+                        <select class="w-full text-center p-2 border-2 border-brand-light rounded-lg font-bold text-lg focus:ring focus:ring-brand-light" data-correct="5">
+                            <option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8">
+                <button onclick="goToPage(4)" class="w-full sm:w-auto px-6 py-3 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold rounded-xl transition shadow">
+                    <i class="fas fa-arrow-left mr-2"></i> Go Back
+                </button>
+                <button id="btn-check-4" onclick="checkActivity(4)" class="w-full sm:w-auto px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-xl transition shadow-lg transform hover:scale-105">
+                    <i class="fas fa-check-circle mr-2"></i> Check Answers
+                </button>
+                <button onclick="goToPage(6)" class="w-full sm:w-auto px-8 py-3 bg-brand hover:bg-brand-dark text-white font-bold rounded-xl transition shadow-lg transform hover:scale-105">
+                    Next Activity <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+             <!-- Feedback msg -->
+             <div id="feedback-4" class="mt-4 text-center font-bold text-xl hidden"></div>
+        </div>
+
+        <!-- PAGE 6: Activity 5 -->
+        <div id="page-6" class="page-section bg-white rounded-3xl shadow-lg p-4 md:p-8 border-2 border-gray-100">
+            <div class="flex items-center justify-between mb-6 border-b-2 border-brand-light pb-4">
+                <h3 class="text-2xl font-bold text-gray-800">
+                    <span class="bg-brand text-white rounded-full w-10 h-10 inline-flex items-center justify-center mr-2">5</span>
+                    Read the conversation and choose the correct answers.
+                </h3>
+            </div>
+            
+            <div class="bg-blue-50 p-6 rounded-xl border-2 border-blue-200 shadow-inner mb-8">
+                <div class="space-y-4">
+                    <p class="text-lg"><span class="font-bold text-blue-800">Leo:</span> Hi Mia! What are you doing this weekend?</p>
+                    <p class="text-lg"><span class="font-bold text-pink-600">Mia:</span> I am going to the park. I want to play tennis.</p>
+                    <p class="text-lg"><span class="font-bold text-blue-800">Leo:</span> Oh, I love tennis! Do you play every weekend?</p>
+                    <p class="text-lg"><span class="font-bold text-pink-600">Mia:</span> Yes, I do. It is my favorite sport because it is fast and fun.</p>
+                    <p class="text-lg"><span class="font-bold text-blue-800">Leo:</span> I agree. I like playing tennis too, but I am not very good.</p>
+                    <p class="text-lg"><span class="font-bold text-pink-600">Mia:</span> We can practice together! Who do you usually play with?</p>
+                    <p class="text-lg"><span class="font-bold text-blue-800">Leo:</span> I play with my brother. He always wins.</p>
+                    <p class="text-lg"><span class="font-bold text-pink-600">Mia:</span> That is okay. Practice makes perfect. What other sports do you like?</p>
+                    <p class="text-lg"><span class="font-bold text-blue-800">Leo:</span> I enjoy swimming. It is very relaxing.</p>
+                    <p class="text-lg"><span class="font-bold text-pink-600">Mia:</span> Swimming is great. I go to the pool on Wednesdays.</p>
+                    <p class="text-lg"><span class="font-bold text-blue-800">Leo:</span> Let's play tennis on Saturday morning, then!</p>
+                    <p class="text-lg"><span class="font-bold text-pink-600">Mia:</span> Perfect! See you at the park at ten o'clock.</p>
+                </div>
+            </div>
+
+            <div class="space-y-4" id="act5-questions">
+                <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-lg font-bold text-gray-800">1. Where is Mia going this weekend?</p>
+                    <select class="w-full sm:w-64 p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-correct="A">
+                        <option value="">Select...</option><option value="C">To the cinema</option><option value="A">To the park</option><option value="B">To the pool</option>
+                    </select>
+                </div>
+                <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-lg font-bold text-gray-800">2. What sport does Mia want to play?</p>
+                    <select class="w-full sm:w-64 p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-correct="C">
+                        <option value="">Select...</option><option value="A">Swimming</option><option value="B">Soccer</option><option value="C">Tennis</option>
+                    </select>
+                </div>
+                <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-lg font-bold text-gray-800">3. Why does Mia like tennis?</p>
+                    <select class="w-full sm:w-64 p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-correct="B">
+                        <option value="">Select...</option><option value="A">It is relaxing</option><option value="B">It is fast and fun</option><option value="C">It is easy</option>
+                    </select>
+                </div>
+                <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-lg font-bold text-gray-800">4. Who does Leo usually play tennis with?</p>
+                    <select class="w-full sm:w-64 p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-correct="C">
+                        <option value="">Select...</option><option value="A">Mia</option><option value="B">His sister</option><option value="C">His brother</option>
+                    </select>
+                </div>
+                <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-lg font-bold text-gray-800">5. What other sport does Leo enjoy?</p>
+                    <select class="w-full sm:w-64 p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-correct="A">
+                        <option value="">Select...</option><option value="A">Swimming</option><option value="B">Basketball</option><option value="C">Running</option>
+                    </select>
+                </div>
+                <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-lg font-bold text-gray-800">6. When are they going to play tennis?</p>
+                    <select class="w-full sm:w-64 p-3 rounded-lg border-2 border-gray-300 text-lg font-bold" data-correct="B">
+                        <option value="">Select...</option><option value="A">Sunday morning</option><option value="B">Saturday morning</option><option value="C">Wednesday afternoon</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8">
+                <button onclick="goToPage(5)" class="w-full sm:w-auto px-6 py-3 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold rounded-xl transition shadow">
+                    <i class="fas fa-arrow-left mr-2"></i> Go Back
+                </button>
+                <button id="btn-check-5" onclick="checkActivity(5)" class="w-full sm:w-auto px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-xl transition shadow-lg transform hover:scale-105">
+                    <i class="fas fa-check-circle mr-2"></i> Check Answers
+                </button>
+                <button onclick="goToPage(7)" class="w-full sm:w-auto px-8 py-3 bg-brand hover:bg-brand-dark text-white font-bold rounded-xl transition shadow-lg transform hover:scale-105">
+                    Next Activity <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+            <div id="feedback-5" class="mt-4 text-center font-bold text-xl hidden"></div>
+        </div>
+
+        <!-- PAGE 7: Activity 6 -->
+        <div id="page-7" class="page-section bg-white rounded-3xl shadow-lg p-4 md:p-8 border-2 border-gray-100">
+            <div class="flex items-center justify-between mb-6 border-b-2 border-brand-light pb-4">
+                <h3 class="text-2xl font-bold text-gray-800">
+                    <span class="bg-brand text-white rounded-full w-10 h-10 inline-flex items-center justify-center mr-2">6</span>
+                    Complete the conversation between Andrea and Ana Cristina.
+                </h3>
+            </div>
+            
+            <div class="bg-purple-50 p-6 rounded-xl border-2 border-purple-200 shadow-inner mb-8" id="act6-questions">
+                <div class="space-y-4">
+                    <p class="text-lg"><span class="font-bold text-purple-800">Andrea:</span> Hi Ana Cristina! Are you ready for the sports competition?</p>
+                    <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
+                        <span class="font-bold text-pink-600 text-lg w-32">Ana Cristina:</span>
+                        <select class="flex-grow p-2 rounded-lg border-2 border-purple-300 text-lg font-bold" data-correct="Yes, I am very excited!">
+                            <option value="">Choose response...</option><option value="That is great. Good luck in your race!">That is great. Good luck in your race!</option><option value="My game starts at three o'clock.">My game starts at three o'clock.</option><option value="Yes, I am very excited!">Yes, I am very excited!</option><option value="Oh, running is very hard! Are you fast?">Oh, running is very hard! Are you fast?</option><option value="I am playing basketball with my team.">I am playing basketball with my team.</option><option value="Thank you! See you later, Andrea.">Thank you! See you later, Andrea.</option>
+                        </select>
+                    </div>
+                    <p class="text-lg"><span class="font-bold text-purple-800">Andrea:</span> Me too! What sport are you playing today?</p>
+                    <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
+                        <span class="font-bold text-pink-600 text-lg w-32">Ana Cristina:</span>
+                        <select class="flex-grow p-2 rounded-lg border-2 border-purple-300 text-lg font-bold" data-correct="I am playing basketball with my team.">
+                            <option value="">Choose response...</option><option value="Oh, running is very hard! Are you fast?">Oh, running is very hard! Are you fast?</option><option value="Yes, I am very excited!">Yes, I am very excited!</option><option value="Thank you! See you later, Andrea.">Thank you! See you later, Andrea.</option><option value="That is great. Good luck in your race!">That is great. Good luck in your race!</option><option value="I am playing basketball with my team.">I am playing basketball with my team.</option><option value="My game starts at three o'clock.">My game starts at three o'clock.</option>
+                        </select>
+                    </div>
+                    <p class="text-lg"><span class="font-bold text-purple-800">Andrea:</span> That's awesome. I love basketball. I am doing track and field.</p>
+                    <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
+                        <span class="font-bold text-pink-600 text-lg w-32">Ana Cristina:</span>
+                        <select class="flex-grow p-2 rounded-lg border-2 border-purple-300 text-lg font-bold" data-correct="Oh, running is very hard! Are you fast?">
+                            <option value="">Choose response...</option><option value="I am playing basketball with my team.">I am playing basketball with my team.</option><option value="Thank you! See you later, Andrea.">Thank you! See you later, Andrea.</option><option value="Yes, I am very excited!">Yes, I am very excited!</option><option value="Oh, running is very hard! Are you fast?">Oh, running is very hard! Are you fast?</option><option value="My game starts at three o'clock.">My game starts at three o'clock.</option><option value="That is great. Good luck in your race!">That is great. Good luck in your race!</option>
+                        </select>
+                    </div>
+                    <p class="text-lg"><span class="font-bold text-purple-800">Andrea:</span> Yes, I am quite fast. I practice every day after school.</p>
+                    <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
+                        <span class="font-bold text-pink-600 text-lg w-32">Ana Cristina:</span>
+                        <select class="flex-grow p-2 rounded-lg border-2 border-purple-300 text-lg font-bold" data-correct="That is great. Good luck in your race!">
+                            <option value="">Choose response...</option><option value="My game starts at three o'clock.">My game starts at three o'clock.</option><option value="That is great. Good luck in your race!">That is great. Good luck in your race!</option><option value="Oh, running is very hard! Are you fast?">Oh, running is very hard! Are you fast?</option><option value="Thank you! See you later, Andrea.">Thank you! See you later, Andrea.</option><option value="I am playing basketball with my team.">I am playing basketball with my team.</option><option value="Yes, I am very excited!">Yes, I am very excited!</option>
+                        </select>
+                    </div>
+                    <p class="text-lg"><span class="font-bold text-purple-800">Andrea:</span> Thanks! What time is your basketball game?</p>
+                    <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
+                        <span class="font-bold text-pink-600 text-lg w-32">Ana Cristina:</span>
+                        <select class="flex-grow p-2 rounded-lg border-2 border-purple-300 text-lg font-bold" data-correct="My game starts at three o'clock.">
+                            <option value="">Choose response...</option><option value="Thank you! See you later, Andrea.">Thank you! See you later, Andrea.</option><option value="I am playing basketball with my team.">I am playing basketball with my team.</option><option value="That is great. Good luck in your race!">That is great. Good luck in your race!</option><option value="Yes, I am very excited!">Yes, I am very excited!</option><option value="My game starts at three o'clock.">My game starts at three o'clock.</option><option value="Oh, running is very hard! Are you fast?">Oh, running is very hard! Are you fast?</option>
+                        </select>
+                    </div>
+                    <p class="text-lg"><span class="font-bold text-purple-800">Andrea:</span> Okay, I will come and watch you play!</p>
+                    <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
+                        <span class="font-bold text-pink-600 text-lg w-32">Ana Cristina:</span>
+                        <select class="flex-grow p-2 rounded-lg border-2 border-purple-300 text-lg font-bold" data-correct="Thank you! See you later, Andrea.">
+                            <option value="">Choose response...</option><option value="Oh, running is very hard! Are you fast?">Oh, running is very hard! Are you fast?</option><option value="Thank you! See you later, Andrea.">Thank you! See you later, Andrea.</option><option value="My game starts at three o'clock.">My game starts at three o'clock.</option><option value="I am playing basketball with my team.">I am playing basketball with my team.</option><option value="That is great. Good luck in your race!">That is great. Good luck in your race!</option><option value="Yes, I am very excited!">Yes, I am very excited!</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8">
+                <button onclick="goToPage(6)" class="w-full sm:w-auto px-6 py-3 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold rounded-xl transition shadow">
+                    <i class="fas fa-arrow-left mr-2"></i> Go Back
+                </button>
+                <button id="btn-check-6" onclick="checkActivity(6)" class="w-full sm:w-auto px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-xl transition shadow-lg transform hover:scale-105">
+                    <i class="fas fa-check-circle mr-2"></i> Check Answers
+                </button>
+                <button onclick="goToPage(8)" class="w-full sm:w-auto px-8 py-3 bg-brand hover:bg-brand-dark text-white font-bold rounded-xl transition shadow-lg transform hover:scale-105">
+                    Next Activity <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+            <div id="feedback-6" class="mt-4 text-center font-bold text-xl hidden"></div>
+        </div>
+
+        <!-- PAGE 8: Activity 7 -->
+        <div id="page-8" class="page-section bg-white rounded-3xl shadow-lg p-4 md:p-8 border-2 border-gray-100">
+            <div class="flex items-center justify-between mb-6 border-b-2 border-brand-light pb-4">
+                <h3 class="text-2xl font-bold text-gray-800">
+                    <span class="bg-brand text-white rounded-full w-10 h-10 inline-flex items-center justify-center mr-2">7</span>
+                    Read William's description. Complete every 15th word by typing the missing letters.
+                </h3>
+            </div>
+
+            <div class="bg-green-50 p-6 rounded-xl border-2 border-green-200 shadow-inner mb-8 text-xl leading-relaxed text-gray-800" id="act7-questions">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=William&hair=short" alt="William" class="w-24 h-24 rounded-full float-left mr-4 border-2 border-green-400 bg-white">
+                Hi, my name is William and I really enjoy playing many different kinds of 
+                <span class="inline-block relative">
+                    <input type="text" value="sp" data-correct="sports" class="w-24 p-1 border-b-4 border-green-400 bg-white font-bold text-green-700 outline-none focus:bg-green-100 px-2 rounded-t text-center">
+                </span>. 
+                My absolute favorite activity is soccer because it is very fast and super exciting. 
+                <span class="inline-block relative">
+                    <input type="text" value="Ev" data-correct="every" class="w-20 p-1 border-b-4 border-green-400 bg-white font-bold text-green-700 outline-none focus:bg-green-100 px-2 rounded-t text-center">
+                </span>
+                weekend, I go to the big park near my house with my best friends 
+                <span class="inline-block relative">
+                    <input type="text" value="be" data-correct="because" class="w-28 p-1 border-b-4 border-green-400 bg-white font-bold text-green-700 outline-none focus:bg-green-100 px-2 rounded-t text-center">
+                </span> 
+                we have a local team. We always practice running and kicking the ball very 
+                <span class="inline-block relative">
+                    <input type="text" value="ha" data-correct="hard" class="w-20 p-1 border-b-4 border-green-400 bg-white font-bold text-green-700 outline-none focus:bg-green-100 px-2 rounded-t text-center">
+                </span>. 
+                Sometimes we win our matches, but even when we lose, we still have fun 
+                <span class="inline-block relative">
+                    <input type="text" value="to" data-correct="together" class="w-28 p-1 border-b-4 border-green-400 bg-white font-bold text-green-700 outline-none focus:bg-green-100 px-2 rounded-t text-center">
+                </span>. 
+                When it is raining outside, I cannot play soccer so I usually go swimming 
+                <span class="inline-block relative">
+                    <input type="text" value="in" data-correct="indoors" class="w-24 p-1 border-b-4 border-green-400 bg-white font-bold text-green-700 outline-none focus:bg-green-100 px-2 rounded-t text-center">
+                </span>. 
+                Swimming is great for your body and it makes me feel very relaxed and 
+                <span class="inline-block relative">
+                    <input type="text" value="ha" data-correct="happy" class="w-24 p-1 border-b-4 border-green-400 bg-white font-bold text-green-700 outline-none focus:bg-green-100 px-2 rounded-t text-center">
+                </span>. 
+                In the winter, my family likes to travel to the snowy mountains for some 
+                <span class="inline-block relative">
+                    <input type="text" value="sk" data-correct="skiing" class="w-24 p-1 border-b-4 border-green-400 bg-white font-bold text-green-700 outline-none focus:bg-green-100 px-2 rounded-t text-center">
+                </span>. 
+                It is very cold but going down the hill is an amazing adventure for 
+                <span class="inline-block relative">
+                    <input type="text" value="ev" data-correct="everyone" class="w-28 p-1 border-b-4 border-green-400 bg-white font-bold text-green-700 outline-none focus:bg-green-100 px-2 rounded-t text-center">
+                </span>. 
+                Staying active is important for health, so find a sport that you love playing 
+                <span class="inline-block relative">
+                    <input type="text" value="to" data-correct="today" class="w-20 p-1 border-b-4 border-green-400 bg-white font-bold text-green-700 outline-none focus:bg-green-100 px-2 rounded-t text-center">
+                </span>!
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8">
+                <button onclick="goToPage(7)" class="w-full sm:w-auto px-6 py-3 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold rounded-xl transition shadow">
+                    <i class="fas fa-arrow-left mr-2"></i> Go Back
+                </button>
+                <button id="btn-check-7" onclick="checkActivity(7)" class="w-full sm:w-auto px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-xl transition shadow-lg transform hover:scale-105">
+                    <i class="fas fa-check-circle mr-2"></i> Check Answers
+                </button>
+                <button onclick="submitWorksheet()" class="w-full sm:w-auto px-8 py-3 bg-accent hover:bg-accent-dark text-white font-bold rounded-xl transition shadow-lg transform hover:scale-105">
+                    <i class="fas fa-paper-plane mr-2"></i> Submit & Finish
+                </button>
+            </div>
+            <div id="feedback-7" class="mt-4 text-center font-bold text-xl hidden"></div>
+        </div>
+
+        <!-- PAGE 9: Results & Graphs -->
+        <div id="page-9" class="page-section bg-white rounded-3xl shadow-lg p-6 md:p-10 border-2 border-gray-100">
+            <div class="text-center mb-8">
+                <i class="fas fa-trophy text-6xl text-accent mb-4 animate-bounce"></i>
+                <h2 class="text-4xl font-extrabold text-brand-dark mb-2">Great Job, <span id="display-name">Student</span>!</h2>
+                <p class="text-xl text-gray-600 font-semibold" id="display-date"></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                <!-- Score Cards -->
+                <div class="bg-blue-50 rounded-2xl p-6 shadow-md border-2 border-blue-200 text-center flex flex-col justify-center">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-2">Overall Score</h3>
+                    <div class="text-6xl font-extrabold text-blue-600 mb-2" id="total-score-display">0%</div>
+                    <p class="text-lg font-bold text-blue-700" id="score-feedback">Keep practicing!</p>
+                </div>
+                
+                <!-- Chart Area -->
+                <div class="bg-white rounded-2xl p-4 shadow-md border-2 border-gray-100 flex items-center justify-center min-h-[250px] w-full">
+                    <canvas id="resultsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="bg-purple-50 rounded-2xl p-6 shadow-md border-2 border-purple-200">
+                <h3 class="text-2xl font-bold text-purple-800 mb-4 border-b-2 border-purple-200 pb-2">
+                    <i class="fas fa-lightbulb text-accent mr-2"></i> 8 Tips & Recommendations For You:
+                </h3>
+                <ul class="space-y-3 text-lg text-purple-900 font-semibold" id="recommendations-list">
+                    <!-- JS will populate this -->
+                </ul>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <button onclick="location.reload()" class="px-8 py-4 bg-brand hover:bg-brand-dark text-white font-bold rounded-xl transition shadow-lg text-xl">
+                    <i class="fas fa-redo mr-2"></i> Play Again
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script for Logic -->
+    <script>
+        let scores = { act1: 0, act2: 0, act3: 0, act4: 0, act5: 0, act6: 0, act7: 0 };
+        // Act 4 has 6 images to number
+        let maxScores = { act1: 20, act2: 6, act3: 9, act4: 6, act5: 6, act6: 6, act7: 10 };
+        let checked = { act1: false, act2: false, act3: false, act4: false, act5: false, act6: false, act7: false };
+        let chartInstance = null;
+
+        function goToPage(pageNumber) {
+            // Validation on page 1
+            if (pageNumber === 2) {
+                const name = document.getElementById('student-name').value.trim();
+                const date = document.getElementById('class-date').value;
+                if (!name || !date) {
+                    alert("Please enter your name and date to continue! 😃");
+                    return;
+                }
+                document.getElementById('display-name').textContent = name;
+                document.getElementById('display-date').textContent = "Date: " + date;
+            }
+
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Show target page
+            document.getElementById('page-' + pageNumber).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Update Progress Bar (9 Pages total)
+            const progress = (pageNumber / 9) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+        }
+
+        function checkActivity(actNum) {
+            if (checked['act' + actNum]) return; // Prevent double checking
+
+            let correctCount = 0;
+            
+            if (actNum === 1 || actNum === 2 || actNum === 4 || actNum === 5 || actNum === 6) {
+                let selector = '';
+                if(actNum === 1) selector = '#act1-grid select';
+                else if(actNum === 2) selector = '#act2-questions select';
+                else if(actNum === 4) selector = '#act4-questions select';
+                else if(actNum === 5) selector = '#act5-questions select';
+                else if(actNum === 6) selector = '#act6-questions select';
+
+                let inputs = document.querySelectorAll(selector);
+                inputs.forEach(input => {
+                    const correctAnswer = input.getAttribute('data-correct');
+                    const userAnswer = input.value;
+                    
+                    input.disabled = true; // Lock answer
+
+                    if (userAnswer === correctAnswer) {
+                        correctCount++;
+                        input.classList.add('correct-ans');
+                    } else {
+                        input.classList.add('incorrect-ans');
+                        input.title = "Correct answer was: " + (correctAnswer === "" ? "Blank" : correctAnswer);
+                    }
+                });
+            } else if (actNum === 3) {
+                let inputs = document.querySelectorAll('#act3-questions select');
+                let usedAnswers = { court: [], track: [], field: [] };
+                
+                // Expected groupings
+                const validAnswers = {
+                    court: ['basketball', 'tennis', 'badminton'],
+                    track: ['track and field', 'running', 'ride a bike'],
+                    field: ['soccer', 'field hockey', 'baseball']
+                };
+
+                inputs.forEach(input => {
+                    const group = input.getAttribute('data-group');
+                    const userAnswer = input.value;
+                    input.disabled = true;
+
+                    if (userAnswer && validAnswers[group].includes(userAnswer) && !usedAnswers[group].includes(userAnswer)) {
+                        correctCount++;
+                        usedAnswers[group].push(userAnswer);
+                        input.classList.add('correct-ans');
+                    } else {
+                        input.classList.add('incorrect-ans');
+                        input.title = "Valid answers for " + group + " are: " + validAnswers[group].join(', ');
+                    }
+                });
+            } else if (actNum === 7) {
+                let inputs = document.querySelectorAll('#act7-questions input');
+                inputs.forEach(input => {
+                    const correctAnswer = input.getAttribute('data-correct').toLowerCase();
+                    const userAnswer = input.value.trim().toLowerCase();
+                    
+                    input.disabled = true; 
+
+                    if (userAnswer === correctAnswer) {
+                        correctCount++;
+                        input.classList.add('correct-ans', 'bg-green-200');
+                    } else {
+                        input.classList.add('incorrect-ans', 'bg-red-200');
+                        input.title = "Correct answer was: " + correctAnswer;
+                        input.value = correctAnswer; // show correct answer
+                    }
+                });
+            }
+
+            scores['act' + actNum] = correctCount;
+            checked['act' + actNum] = true;
+
+            // Visual feedback
+            const btn = document.getElementById('btn-check-' + actNum);
+            btn.classList.replace('bg-blue-500', 'bg-gray-400');
+            btn.classList.replace('hover:bg-blue-600', 'hover:bg-gray-400');
+            btn.innerHTML = `<i class="fas fa-lock mr-2"></i> Answers Locked`;
+            btn.style.cursor = 'not-allowed';
+            btn.classList.remove('hover:scale-105');
+
+            const feedback = document.getElementById('feedback-' + actNum);
+            feedback.classList.remove('hidden');
+            let percentage = (correctCount / maxScores['act' + actNum]) * 100;
+            
+            if (percentage >= 80) {
+                feedback.className = "mt-4 text-center font-bold text-xl text-green-600 block";
+                feedback.innerHTML = `Awesome! You got ${correctCount} out of ${maxScores['act' + actNum]} right! 🎉`;
+            } else {
+                feedback.className = "mt-4 text-center font-bold text-xl text-orange-500 block";
+                feedback.innerHTML = `Good effort! You got ${correctCount} out of ${maxScores['act' + actNum]}. Let's keep practicing! 💪`;
+            }
+        }
+
+        function submitWorksheet() {
+            // Auto-check if user hasn't clicked check yet
+            if(!checked.act1) checkActivity(1);
+            if(!checked.act2) checkActivity(2);
+            if(!checked.act3) checkActivity(3);
+            if(!checked.act4) checkActivity(4);
+            if(!checked.act5) checkActivity(5);
+            if(!checked.act6) checkActivity(6);
+            if(!checked.act7) checkActivity(7);
+
+            goToPage(9);
+            calculateAndRenderResults();
+        }
+
+        function calculateAndRenderResults() {
+            const totalScore = scores.act1 + scores.act2 + scores.act3 + scores.act4 + scores.act5 + scores.act6 + scores.act7;
+            const totalMax = maxScores.act1 + maxScores.act2 + maxScores.act3 + maxScores.act4 + maxScores.act5 + maxScores.act6 + maxScores.act7;
+            const percentage = Math.round((totalScore / totalMax) * 100);
+
+            // Display Score
+            const scoreDisplay = document.getElementById('total-score-display');
+            const feedbackText = document.getElementById('score-feedback');
+            scoreDisplay.textContent = percentage + '%';
+
+            if (percentage >= 90) {
+                scoreDisplay.className = "text-6xl font-extrabold text-green-500 mb-2";
+                feedbackText.textContent = "Spectacular work! You are an English superstar! 🌟";
+                feedbackText.className = "text-lg font-bold text-green-600";
+            } else if (percentage >= 70) {
+                scoreDisplay.className = "text-6xl font-extrabold text-blue-500 mb-2";
+                feedbackText.textContent = "Great job! You have a solid understanding. 👍";
+                feedbackText.className = "text-lg font-bold text-blue-600";
+            } else {
+                scoreDisplay.className = "text-6xl font-extrabold text-orange-500 mb-2";
+                feedbackText.textContent = "Keep trying! Practice makes perfect. 📚";
+                feedbackText.className = "text-lg font-bold text-orange-600";
+            }
+
+            // Draw Chart
+            renderChart(
+                scores.act1, maxScores.act1, 
+                scores.act2, maxScores.act2, 
+                scores.act3, maxScores.act3, 
+                scores.act4, maxScores.act4,
+                scores.act5, maxScores.act5,
+                scores.act6, maxScores.act6,
+                scores.act7, maxScores.act7
+            );
+
+            // Generate Recommendations based on score
+            generateRecommendations(percentage, 
+                scores.act1, maxScores.act1, 
+                scores.act2, maxScores.act2, 
+                scores.act3, maxScores.act3, 
+                scores.act4, maxScores.act4,
+                scores.act5, maxScores.act5,
+                scores.act6, maxScores.act6,
+                scores.act7, maxScores.act7
+            );
+        }
+
+        function renderChart(s1, m1, s2, m2, s3, m3, s4, m4, s5, m5, s6, m6, s7, m7) {
+            const ctx = document.getElementById('resultsChart').getContext('2d');
+            
+            if(chartInstance) {
+                chartInstance.destroy();
+            }
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Act 1', 'Act 2', 'Act 3', 'Act 4', 'Act 5', 'Act 6', 'Act 7'],
+                    datasets: [
+                        {
+                            label: 'Your Score',
+                            data: [s1, s2, s3, s4, s5, s6, s7],
+                            backgroundColor: '#fbbf24',
+                            borderRadius: 6,
+                        },
+                        {
+                            label: 'Maximum Score',
+                            data: [m1, m2, m3, m4, m5, m6, m7],
+                            backgroundColor: '#a7f3d0',
+                            borderRadius: 6,
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 20
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { family: 'Nunito', size: 14 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function generateRecommendations(totalPercentage, s1, m1, s2, m2, s3, m3, s4, m4, s5, m5, s6, m6, s7, m7) {
+            const list = document.getElementById('recommendations-list');
+            list.innerHTML = '';
+            
+            let recs = [];
+            
+            // Act 1 Recommendations
+            if (s1 < m1) {
+                recs.push("<i class='fas fa-headphones text-brand mr-2'></i> 1. Practice listening carefully for words like 'likes' vs 'doesn't like'.");
+            } else {
+                recs.push("<i class='fas fa-star text-brand mr-2'></i> 1. Excellent listening skills! You mapped the emotions perfectly.");
+            }
+
+            // Act 2 Recommendations
+            if (s2 < m2) {
+                recs.push("<i class='fas fa-eye text-brand mr-2'></i> 2. Look carefully at the picture before answering yes or no.");
+            } else {
+                recs.push("<i class='fas fa-check-double text-brand mr-2'></i> 2. Fantastic observation skills in the True/False image task.");
+            }
+
+            // Act 3 Recommendations
+            if (s3 < m3) {
+                recs.push("<i class='fas fa-map-marked-alt text-brand mr-2'></i> 3. Review which sports belong on courts, tracks, and fields.");
+            } else {
+                recs.push("<i class='fas fa-layer-group text-brand mr-2'></i> 3. Great job categorizing sports into their correct playing areas!");
+            }
+
+            // Act 4 Recommendations
+            if (s4 < m4) {
+                recs.push("<i class='fas fa-list-ol text-brand mr-2'></i> 4. For story sequences, listen out for transition words like 'first', 'then', and 'next'.");
+            } else {
+                recs.push("<i class='fas fa-sort-numeric-down text-brand mr-2'></i> 4. Perfect! You sequenced the beach story exactly right.");
+            }
+
+            // Act 5 Recommendations
+            if (s5 < m5) {
+                recs.push("<i class='fas fa-book-reader text-brand mr-2'></i> 5. Read dialogues carefully to catch details about 'who', 'where', and 'when'.");
+            } else {
+                recs.push("<i class='fas fa-comments text-brand mr-2'></i> 5. Great reading comprehension of conversational details!");
+            }
+
+            // Act 6 Recommendations
+            if (s6 < m6) {
+                recs.push("<i class='fas fa-puzzle-piece text-brand mr-2'></i> 6. Look at the context before and after the blank to choose the right response.");
+            } else {
+                recs.push("<i class='fas fa-comment-dots text-brand mr-2'></i> 6. Perfect understanding of conversation flow and responses!");
+            }
+
+            // Act 7 Recommendations
+            if (s7 < m7) {
+                recs.push("<i class='fas fa-spell-check text-brand mr-2'></i> 7. Review the spelling of sports vocabulary and common words.");
+            } else {
+                recs.push("<i class='fas fa-pen-fancy text-brand mr-2'></i> 7. Excellent vocabulary and spelling skills in the text completion!");
+            }
+
+            // General recommendations based on total percentage
+            if(totalPercentage < 60) {
+                recs.push("<i class='fas fa-volleyball-ball text-brand mr-2'></i> 8. Review Unit 8 vocabulary: ping-pong, badminton, field hockey, skiing.");
+            } else if (totalPercentage < 90) {
+                recs.push("<i class='fas fa-music text-brand mr-2'></i> 8. Listen to the Unit 8 song again to reinforce the vocabulary naturally.");
+            } else {
+                recs.push("<i class='fas fa-forward text-brand mr-2'></i> 8. You are fully ready for Unit 9! Keep up the brilliant energy.");
+            }
+
+            // Ensure we only show top 8 recommendations max
+            recs = recs.slice(0, 8);
+
+            recs.forEach(text => {
+                let li = document.createElement('li');
+                li.className = "flex items-start bg-white p-3 rounded-lg shadow-sm border border-purple-100";
+                li.innerHTML = text;
+                list.appendChild(li);
+            });
+        }
+
+    </script>
+</body>
+</html>
